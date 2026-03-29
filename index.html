@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws Stop Specialty Pet Foods & Supplies — Indianapolis, IN</title>
+<meta name="description" content="Paws Stop Specialty Pet Foods & Supplies in Indianapolis, IN. Quality pet food, wellness clinics, loyalty rewards. Open 7 days. Call (317) 898-4436.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FDF8F2;
+    --dark: #1E1A14;
+    --rust: #B84C1E;
+    --rust-light: #D46B3A;
+    --rust-pale: #F5E8DF;
+    --blue: #2A5C8A;
+    --blue-light: #4A7CAA;
+    --cream: #F0E8D8;
+    --cream2: #E8DCC8;
+    --text: #2E2820;
+    --muted: #8A7E6E;
+    --white: #FFFFFF;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:200;
+    padding:1rem 4rem;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(253,248,242,0.95); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(184,76,30,0.12);
+  }
+  .logo { display:flex; flex-direction:column; line-height:1.1; }
+  .logo-top { font-family:'Libre Baskerville',serif; font-size:1.4rem; color:var(--dark); font-weight:700; }
+  .logo-top span { color:var(--rust); }
+  .logo-bot { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:0.83rem; font-weight:500; letter-spacing:0.3px; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--rust); }
+  .nav-cta { background:var(--rust); color:white; padding:0.65rem 1.6rem; border-radius:6px; text-decoration:none; font-size:0.83rem; font-weight:600; transition:all 0.25s; box-shadow:0 4px 14px rgba(184,76,30,0.25); }
+  .nav-cta:hover { background:var(--dark); transform:translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; padding-top:72px;
+    display:grid; grid-template-columns:1fr 1fr;
+    overflow:hidden;
+  }
+  .hero-left {
+    padding:7rem 4rem 4rem 5rem;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+  }
+  .hero-left::after {
+    content:'';
+    position:absolute; bottom:0; right:0;
+    width:1px; height:70%; background:var(--cream2);
+  }
+  .badge {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    background:var(--rust-pale); border:1px solid rgba(184,76,30,0.2);
+    border-radius:50px; padding:0.4rem 1rem;
+    font-size:0.75rem; color:var(--rust); font-weight:600;
+    letter-spacing:0.5px; margin-bottom:2rem; width:fit-content;
+    animation:fadeUp 0.7s ease both;
+  }
+  .hero h1 {
+    font-family:'Libre Baskerville',serif;
+    font-size:clamp(2.8rem,5vw,4.2rem);
+    line-height:1.08; color:var(--dark); margin-bottom:1.5rem;
+    animation:fadeUp 0.7s ease both 0.1s;
+  }
+  .hero h1 em { color:var(--rust); font-style:italic; }
+  .hero p {
+    font-size:1rem; color:var(--muted); line-height:1.85;
+    max-width:430px; margin-bottom:2.5rem; font-weight:300;
+    animation:fadeUp 0.7s ease both 0.2s;
+  }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.7s ease both 0.3s; }
+  .btn-rust { background:var(--rust); color:white; padding:0.9rem 2rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.9rem; transition:all 0.25s; box-shadow:0 6px 20px rgba(184,76,30,0.25); }
+  .btn-rust:hover { background:var(--dark); transform:translateY(-2px); }
+  .btn-outline { border:1.5px solid var(--cream2); color:var(--text); padding:0.9rem 2rem; border-radius:6px; text-decoration:none; font-weight:500; font-size:0.9rem; transition:all 0.25s; }
+  .btn-outline:hover { border-color:var(--rust); color:var(--rust); }
+
+  /* HERO RIGHT */
+  .hero-right {
+    background:var(--dark); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:5rem 3rem 3rem;
+    animation:fadeIn 1s ease both 0.3s;
+  }
+  .hero-right::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 80% 20%, rgba(184,76,30,0.3),transparent 55%),
+               radial-gradient(ellipse at 10% 90%, rgba(42,92,138,0.2),transparent 50%);
+  }
+  .hero-big { position:absolute; font-size:16rem; opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+  .hero-stat-grid { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .hero-stat {
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px; padding:1.5rem;
+    transition:background 0.25s;
+  }
+  .hero-stat:hover { background:rgba(255,255,255,0.1); }
+  .hs-num { font-family:'Libre Baskerville',serif; font-size:2.2rem; color:var(--rust-light); line-height:1; }
+  .hs-label { color:rgba(255,255,255,0.45); font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; margin-top:0.4rem; }
+  .hero-quote {
+    position:relative;
+    font-family:'Libre Baskerville',serif; font-style:italic;
+    color:rgba(255,255,255,0.6); font-size:1.1rem; line-height:1.6;
+    border-left:2px solid var(--rust); padding-left:1.2rem;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background:var(--rust); padding:1rem 5rem;
+    display:flex; justify-content:space-around; align-items:center;
+    flex-wrap:wrap; gap:1rem;
+  }
+  .trust-item { display:flex; align-items:center; gap:0.6rem; color:white; font-size:0.82rem; font-weight:500; }
+  .trust-icon { font-size:1.1rem; }
+
+  /* ABOUT */
+  .about {
+    padding:7rem 5rem;
+    display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center;
+    background:var(--bg);
+  }
+  .section-tag { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--rust); font-weight:600; margin-bottom:0.8rem; display:block; }
+  .section-title { font-family:'Libre Baskerville',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--dark); line-height:1.15; margin-bottom:1.5rem; }
+  .section-title em { color:var(--rust); font-style:italic; }
+  .about p { color:var(--muted); line-height:1.9; font-size:0.95rem; margin-bottom:1rem; }
+  .perks { display:flex; flex-direction:column; gap:0.8rem; margin-top:1.5rem; }
+  .perk { display:flex; align-items:center; gap:0.9rem; padding:0.9rem 1.2rem; background:var(--cream); border-radius:10px; transition:transform 0.2s; }
+  .perk:hover { transform:translateX(4px); }
+  .perk-icon { font-size:1.3rem; flex-shrink:0; }
+  .perk-text { font-size:0.88rem; color:var(--text); font-weight:500; }
+
+  /* SERVICES */
+  .services { padding:7rem 5rem; background:var(--cream); }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .svc-card {
+    background:white; border-radius:16px; padding:2rem;
+    border:1.5px solid transparent;
+    transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--rust); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .svc-card:hover { border-color:var(--cream2); transform:translateY(-5px); box-shadow:0 16px 40px rgba(0,0,0,0.08); }
+  .svc-card:hover::before { transform:scaleX(1); }
+  .svc-icon { width:48px; height:48px; border-radius:12px; background:var(--rust-pale); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:1.2rem; }
+  .svc-card h3 { font-family:'Libre Baskerville',serif; font-size:1.1rem; color:var(--dark); margin-bottom:0.6rem; }
+  .svc-card p { color:var(--muted); font-size:0.87rem; line-height:1.7; }
+
+  /* REVIEWS */
+  .reviews { padding:7rem 5rem; background:var(--dark); }
+  .reviews .section-title { color:white; }
+  .reviews .section-tag { color:var(--rust-light); }
+  .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .rev-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:2rem; transition:border-color 0.3s; }
+  .rev-card:hover { border-color:rgba(184,76,30,0.4); }
+  .rev-stars { color:var(--rust-light); margin-bottom:1rem; letter-spacing:2px; }
+  .rev-text { color:rgba(255,255,255,0.65); font-size:0.88rem; line-height:1.8; font-style:italic; margin-bottom:1.5rem; }
+  .rev-author { display:flex; align-items:center; gap:0.8rem; }
+  .rev-av { width:38px; height:38px; border-radius:8px; background:var(--rust); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.9rem; flex-shrink:0; }
+  .rev-name { color:white; font-size:0.88rem; font-weight:500; }
+  .rev-sub { color:rgba(255,255,255,0.4); font-size:0.73rem; }
+
+  /* CONTACT */
+  .contact { padding:7rem 5rem; background:var(--bg); display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .contact h2 { font-family:'Libre Baskerville',serif; font-size:clamp(2rem,3vw,2.8rem); color:var(--dark); margin-bottom:1rem; }
+  .contact > div > p { color:var(--muted); line-height:1.85; margin-bottom:2rem; }
+  .cinfo-list { display:flex; flex-direction:column; gap:1rem; }
+  .cinfo { display:flex; align-items:center; gap:1rem; background:var(--cream); border-radius:12px; padding:1.2rem 1.5rem; transition:background 0.2s; }
+  .cinfo:hover { background:var(--cream2); }
+  .cinfo-icon { width:40px; height:40px; border-radius:10px; background:var(--rust); display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; flex-shrink:0; }
+  .cinfo-label { font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  .cinfo-val { color:var(--dark); font-size:0.92rem; font-weight:500; margin-top:0.15rem; }
+  .hours-card { background:var(--dark); border-radius:20px; padding:2.5rem; }
+  .hours-card h3 { font-family:'Libre Baskerville',serif; font-size:1.3rem; color:var(--rust-light); margin-bottom:1.5rem; }
+  .h-row { display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:0.87rem; }
+  .h-row:last-of-type { border:none; }
+  .h-day { color:rgba(255,255,255,0.5); }
+  .h-time { color:var(--rust-light); font-weight:600; }
+  .call-btn { display:block; text-align:center; background:var(--rust); color:white; padding:1rem; border-radius:10px; text-decoration:none; font-weight:700; font-size:0.9rem; margin-top:1.5rem; transition:all 0.25s; box-shadow:0 6px 18px rgba(184,76,30,0.3); }
+  .call-btn:hover { background:var(--rust-light); transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { background:var(--dark); border-top:1px solid rgba(255,255,255,0.06); padding:2.5rem 5rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Libre Baskerville',serif; font-size:1.2rem; color:white; }
+  .footer-logo span { color:var(--rust-light); }
+  .footer-copy { color:rgba(255,255,255,0.3); font-size:0.78rem; }
+  .footer-links { display:flex; gap:1.5rem; }
+  .footer-links a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.78rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--rust-light); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  @media(max-width:960px){
+    nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+    .hero{grid-template-columns:1fr;} .hero-right{display:none;}
+    .hero-left{padding:5rem 1.5rem 3rem;}
+    .trust-bar{padding:1rem 1.5rem;}
+    .about,.contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+    .services,.reviews{padding:4rem 1.5rem;}
+    .services-grid,.reviews-grid{grid-template-columns:1fr 1fr;}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <span class="logo-top">Paws <span>Stop</span></span>
+    <span class="logo-bot">Specialty Pet Foods & Supplies · Indianapolis</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:3178984436" class="nav-cta">📞 (317) 898-4436</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">⭐ 4.8 Stars · 517 Google Reviews</div>
+    <h1>Indianapolis Pets<br>Deserve the <em>Best</em></h1>
+    <p>Quality pet food, wellness clinics, and expert advice — all from a locally owned store that truly cares. Products you won't find at big chain stores, at prices that make sense.</p>
+    <div class="hero-btns">
+      <a href="tel:3178984436" class="btn-rust">📞 Call Us Now</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-big">🐾</div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat"><div class="hs-num">4.8⭐</div><div class="hs-label">Google Rating</div></div>
+      <div class="hero-stat"><div class="hs-num">517+</div><div class="hs-label">Happy Customers</div></div>
+      <div class="hero-stat"><div class="hs-num">7</div><div class="hs-label">Days a Week</div></div>
+      <div class="hero-stat"><div class="hs-num">Indy</div><div class="hs-label">Locally Owned</div></div>
+    </div>
+    <div class="hero-quote">"Only quality products here that you won't find at big box retailers. They truly care about your pet's health."</div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🏆</span> Only Quality Brands</div>
+  <div class="trust-item"><span class="trust-icon">💉</span> Wellness Clinics</div>
+  <div class="trust-item"><span class="trust-icon">🎁</span> Loyalty Rewards Program</div>
+  <div class="trust-item"><span class="trust-icon">📍</span> Locally Owned Since Day One</div>
+  <div class="trust-item"><span class="trust-icon">🐾</span> Adoption Events</div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <span class="section-tag">Who We Are</span>
+    <h2 class="section-title">More Than Just a<br><em>Pet Store</em></h2>
+    <p>Paws Stop is Indianapolis's go-to destination for pet owners who refuse to settle for less. We stock only the highest quality brands — many of which you simply can't find at Petco or PetSmart.</p>
+    <p>Our team is knowledgeable, passionate, and always ready to help you find the perfect food, supplement, or toy for your furry family member.</p>
+    <div class="perks">
+      <div class="perk"><span class="perk-icon">🥩</span><span class="perk-text">Premium, natural pet foods not found in big box stores</span></div>
+      <div class="perk"><span class="perk-icon">💊</span><span class="perk-text">Regular wellness clinics with vaccines and check-ups</span></div>
+      <div class="perk"><span class="perk-icon">🎯</span><span class="perk-text">Loyalty rewards — save money on every visit</span></div>
+      <div class="perk"><span class="perk-icon">❤️</span><span class="perk-text">Adoption events to help rescue pets find homes</span></div>
+    </div>
+  </div>
+  <div style="background:var(--cream);border-radius:24px;padding:3rem;border:1.5px solid var(--cream2);">
+    <div style="font-family:'Libre Baskerville',serif;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--rust);margin-bottom:1.5rem;">Store Info</div>
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+      <div><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Address</div><div style="color:var(--dark);font-size:0.95rem;font-weight:500;margin-top:0.2rem;">8909 Pendleton Pike, Indianapolis, IN 46226</div></div>
+      <div><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Phone</div><div style="color:var(--dark);font-size:0.95rem;font-weight:500;margin-top:0.2rem;">(317) 898-4436</div></div>
+      <div><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Rating</div><div style="color:var(--rust);font-size:1.1rem;font-weight:700;margin-top:0.2rem;">★★★★★ 4.8 — 517 Reviews</div></div>
+      <a href="tel:3178984436" class="btn-rust" style="text-align:center;margin-top:0.5rem;">📞 Call (317) 898-4436</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div style="text-align:center;margin-bottom:1rem;">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Everything Your Pet <em>Needs</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon">🛒</div><h3>Premium Pet Food</h3><p>Only the best brands, including exclusive products you won't find at big chain stores. Natural, healthy, and tailored to your pet's needs.</p></div>
+    <div class="svc-card"><div class="svc-icon">💉</div><h3>Wellness Clinics</h3><p>Regular on-site wellness clinics offering vaccines and health check-ups at affordable prices. Keep your pet healthy without breaking the bank.</p></div>
+    <div class="svc-card"><div class="svc-icon">🎁</div><h3>Loyalty Rewards</h3><p>Join our rewards program and earn points with every purchase. Get free products after 11 purchases and exclusive member discounts all year.</p></div>
+    <div class="svc-card"><div class="svc-icon">🐾</div><h3>Adoption Events</h3><p>We host regular adoption events to help rescue animals find loving homes. Come meet adoptable pets and make a difference in their lives.</p></div>
+    <div class="svc-card"><div class="svc-icon">🌿</div><h3>Natural Supplements</h3><p>Plant-based flea treatments, vitamins, and holistic supplements. Expert advice on what works best for your pet's specific health needs.</p></div>
+    <div class="svc-card"><div class="svc-icon">🧸</div><h3>Toys & Accessories</h3><p>Curated selection of toys, beds, leashes, and accessories. Quality products that last longer and keep your pet happier.</p></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div style="text-align:center;">
+    <span class="section-tag">What Customers Say</span>
+    <h2 class="section-title">Loved by <em>Indianapolis</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Only quality products here that you won't find at big box retailers. They have helped me with food recommendations, vaccines, and treats. So glad I found them several years ago!"</p>
+      <div class="rev-author"><div class="rev-av">M</div><div><div class="rev-name">Michelle P.</div><div class="rev-sub">Indianapolis · Google Review</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"I drive 35 minutes to come here instead of going to Petco or Petsmart. The prices are better, the quality is better, and the people care much more about your animal's health!"</p>
+      <div class="rev-author"><div class="rev-av">T</div><div><div class="rev-name">Tyler R.</div><div class="rev-sub">Indianapolis · Google Review</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Very helpful staff and such a cute store. The flea and tick control was plant-based and reasonably priced. The employee didn't try to talk me into anything expensive. Loved it!"</p>
+      <div class="rev-author"><div class="rev-av">S</div><div><div class="rev-name">Sandra K.</div><div class="rev-sub">Indianapolis · Google Review</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="section-tag">Find Us</span>
+    <h2>Visit Us in Indianapolis</h2>
+    <p>We're open 7 days a week and always happy to help. Walk in anytime — no appointment needed for shopping or advice.</p>
+    <div class="cinfo-list">
+      <div class="cinfo"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Address</div><div class="cinfo-val">8909 Pendleton Pike, Indianapolis, IN 46226</div></div></div>
+      <div class="cinfo"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val">(317) 898-4436</div></div></div>
+      <div class="cinfo"><div class="cinfo-icon">🌐</div><div><div class="cinfo-label">Area</div><div class="cinfo-val">East Indianapolis — Easy Parking Available</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hours-card">
+      <h3>🕐 Store Hours</h3>
+      <div class="h-row"><span class="h-day">Monday – Saturday</span><span class="h-time">9:30 AM – 7:30 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">11:00 AM – 6:00 PM</span></div>
+      <a href="tel:3178984436" class="call-btn">📞 Call (317) 898-4436</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Paws <span>Stop</span></div>
+  <div class="footer-copy">© 2025 Paws Stop Specialty Pet Foods & Supplies · Indianapolis, IN</div>
+  <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+</footer>
+
+</body>
+</html>
